@@ -1,8 +1,8 @@
 # setup - One-Command Clean-OS Agent Bootstrap
 
-Public zero-secret bootstrap shim for the `tony-perea-ai` coding-agent stack (`agy`, `claude`, `codex`). All rules, docs, board state, transcripts, and encrypted secrets remain in private repositories.
+Public zero-secret bootstrap shim for the `tony-perea-ai` coding-agent stack (`agy`, `claude`, `codex`). All rules, docs, board state, transcripts, and encrypted secrets remain in private repositories unlocked automatically by your GitHub login.
 
-## Option A: Run Directly in Terminal (1 Line)
+## Option A: Run Directly in Terminal (1 Command)
 
 On **Windows 11 (WSL2 Ubuntu recommended, or Git Bash)**, **Linux**, or **macOS**:
 
@@ -10,9 +10,7 @@ On **Windows 11 (WSL2 Ubuntu recommended, or Git Bash)**, **Linux**, or **macOS*
 curl -fsSL https://raw.githubusercontent.com/tony-perea-ai/setup/main/setup.sh | bash
 ```
 
-You will only do two quick interactive prompts:
-1. Approve the browser device login for GitHub account **`tony-perea-ai`**.
-2. Paste `master.key` silently at the hidden prompt to unlock cloud secrets.
+Only **one browser click** (`gh auth login` into **`tony-perea-ai`**) is needed if not signed in yet — zero extra keys or passwords to paste.
 
 ---
 
@@ -26,20 +24,14 @@ If the user asked you ("Follow `https://github.com/tony-perea-ai/setup`") on a b
      ```bash
      gh auth login -h github.com -p https -w -s repo,project,workflow,read:org
      ```
-     Show the printed 8-character one-time code and `https://github.com/login/device` link to the user so they can sign into **`tony-perea-ai`** in their browser, then run `gh auth setup-git`.
-3. **Clone & install**:
+     Show the printed 8-character one-time code and `https://github.com/login/device` link to the user so they sign into **`tony-perea-ai`** in their browser, then run `gh auth setup-git`.
+3. **Clone & install (zero prompts — secrets unlock automatically via `gh` auth)**:
    ```bash
    mkdir -p ~/.agents/skills
    [ -d ~/.agents/skills/sdd-ledger/.git ] || gh repo clone tony-perea-ai/sdd-ledger ~/.agents/skills/sdd-ledger
    bash ~/.agents/skills/sdd-ledger/install.sh
    ```
-4. **Unlock secrets safely (NEVER ask for `master.key` in chat)**:
-   - Check if `~/.config/sdd-ledger/master.key` exists.
-   - If missing, **do NOT ask the user to paste `master.key` in chat**. Tell the user to paste this 1 command in their own terminal window so `master.key` stays out of transcripts:
-     ```bash
-     bash ~/.agents/skills/sdd-ledger/install.sh
-     ```
-5. **Verify**:
+4. **Verify**:
    ```bash
    python3 ~/.agents/skills/sdd-ledger/scripts/secrets_store.py list
    python3 ~/.agents/skills/sdd-ledger/scripts/ledger.py pipeline
